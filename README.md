@@ -1,6 +1,6 @@
 # RustVideo
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 RustVideo is a **self-contained Rust video core library** with built-in video decoding and playback plus **video encoding, audio encoding, and audio/video container muxing and export**. It contains no editor project model, timeline compositing, or UI framework, so it can be embedded directly into any host application as an SDK or driven from the command line for probing, playback, snapshots, and transcoding/export.
 

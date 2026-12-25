@@ -1,6 +1,6 @@
 # RustVideo
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 RustVideo 是一个**独立、自包含的 Rust 视频核心库**：内置视频解码与播放引擎，并整合了**视频编码、音频编码与音视频封装导出**。它不含编辑器工程模型、时间线合成或 UI 框架，可以作为 SDK 直接嵌入任意宿主程序，也可以通过命令行完成探测、播放、截图与转码导出。
 
