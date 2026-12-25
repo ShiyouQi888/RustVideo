@@ -1,0 +1,20 @@
+[package]
+name = "rv-playback"
+description = "Headless playback engine: frame prefetch scheduling and audio-clock-driven playhead"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rv-time = { workspace = true }
+rv-frame = { workspace = true }
+rv-media = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+
+[dev-dependencies]
+rv-color = { workspace = true }

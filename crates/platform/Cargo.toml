@@ -1,0 +1,35 @@
+[package]
+name = "rv-platform"
+description = "OS hardware video decoding with transparent software fallback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+needless_range_loop = "allow"
+type_complexity = "allow"
+undocumented_unsafe_blocks = "deny"
+
+[dependencies]
+rv-codecs = { workspace = true }
+rv-color = { workspace = true }
+rv-frame = { workspace = true }
+rv-isobmff = { workspace = true }
+rv-media = { workspace = true }
+rv-time = { workspace = true }
+log = { workspace = true }
+wgpu = { version = "31", default-features = false, features = ["wgsl", "vulkan", "gles"] }
+minifb = { version = "0.29", default-features = false }
+raw-window-handle = "0.6"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_System_LibraryLoader"] }

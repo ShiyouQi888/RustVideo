@@ -1,0 +1,38 @@
+[package]
+name = "rv-export"
+description = "Video encoding and audio/video muxing export for RustVideo: render source frames → encode → mux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rv-time = { workspace = true }
+rv-color = { workspace = true }
+rv-frame = { workspace = true }
+rv-media = { workspace = true }
+rv-isobmff = { workspace = true }
+rv-render = { workspace = true }
+craft-audio = { workspace = true, features = ["pcm-encode"] }
+craft-video = { workspace = true }
+craft-media = { workspace = true, features = ["mxf"] }
+craft-jpeg = { workspace = true }
+craft-png = { workspace = true }
+craft-exr = { workspace = true, features = ["zlib-inflate"] }
+craft-tga = { workspace = true }
+craft-tiff = { workspace = true, features = ["plain-rgba16"] }
+craft-dpx = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "tiff", "bmp"] }
+
+[dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+rv-codecs = { workspace = true }
+rv-testkit = { workspace = true }

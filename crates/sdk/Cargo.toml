@@ -1,0 +1,21 @@
+[package]
+name = "rv-sdk"
+description = "Unified RustVideo media, playback, and lifecycle API"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rv-audio = { workspace = true }
+rv-codecs = { workspace = true }
+rv-export = { workspace = true }
+rv-frame = { workspace = true }
+rv-media = { workspace = true }
+rv-platform = { workspace = true }
+rv-playback = { workspace = true }
+rv-time = { workspace = true }
+thiserror.workspace = true

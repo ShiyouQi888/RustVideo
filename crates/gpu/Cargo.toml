@@ -1,0 +1,19 @@
+[package]
+name = "rv-gpu"
+description = "GPU renderer for RustVideo: wgpu texture upload, letterboxed quad, surface present"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rv-frame = { workspace = true }
+rv-time = { workspace = true }
+wgpu = { version = "31", default-features = false, features = ["wgsl", "vulkan", "gles"] }
+minifb = { version = "0.29", default-features = false }
+pollster = "1"
+rv-platform = { workspace = true }
+log = { workspace = true }

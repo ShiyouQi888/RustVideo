@@ -1,0 +1,13 @@
+/target/
+# Local third-party crate mirror; Cargo uses the registry/git cache, not this directory.
+/vendor/
+
+# Generated smoke-test assets (recreate with the commands in README.md)
+/sample.y4m
+/sample.mp4
+/sample-av.mp4
+/snap*.png
+
+# Local scratch / editor files
+*.tmp
+.DS_Store

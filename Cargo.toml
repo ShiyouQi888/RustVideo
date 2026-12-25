@@ -1,0 +1,134 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/*"]
+
+# RustVideo: a standalone, self-contained extraction of RustVideo's video
+# decode/playback core. Only the crates on the decoder dependency closure are
+# kept; the engine, UI and the rest of the application are intentionally absent.
+
+[workspace.package]
+version = "0.20.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.dependencies]
+craft-psd = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+# Shared bounded classic TIFF directory traversal.
+craft-tiff = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+# The YCbCr codec for stills; the same craft-tiff revision that DNG and craft-raw use.
+craft-tiff-ycbcr = { package = "craft-tiff", version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+# internal
+rv-time = { path = "crates/time" }
+rv-color = { path = "crates/color" }
+rv-bitstream = { path = "crates/bitstream" }
+rv-isobmff = { path = "crates/isobmff" }
+rv-matroska = { path = "crates/matroska" }
+rv-dng = { path = "crates/dng" }
+rv-frame = { path = "crates/frame" }
+rv-media = { path = "crates/media" }
+rv-codecs = { path = "crates/codecs" }
+rv-testkit = { path = "crates/testkit" }
+rv-playback = { path = "crates/playback" }
+rv-render = { path = "crates/render" }
+rv-audio = { path = "crates/audio" }
+rv-gpu = { path = "crates/gpu" }
+rv-platform = { path = "crates/platform" }
+rv-export = { path = "crates/export" }
+serde = { version = "1", features = ["derive", "rc"] }
+# All date/time conversion goes through chrono (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+# Shared OpenEXR ZIP chunk compression and inflation.
+craft-exr = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+# DPX still reader, on the same commit as craft-media.
+craft-dpx = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-y4m = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+# Shared lossless JPEG decoding for DNG.
+craft-raw = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false }
+# Shared Radiance HDR reader with bounded direct RGBA output.
+craft-hdr = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-tga = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-jpeg = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-png = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-sniff = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+# The audio codecs (AAC, AC-3, FLAC, MP1/MP2, Opus) and the containers come from craft-libs. Both
+# are on one commit, so the types they share (CodecParams, ByteSource) are the same.
+craft-media = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false }
+craft-media-source = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-audio = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["aac-decode", "aac-encode", "rayon", "ac3-decode", "mpa-decode", "mp3-decode", "decode-native", "symphonia", "opus-decode", "flac-encode", "mp3-encode"] }
+# The video codecs (including H.264 encode, APV encode, ProRes, DNxHD / DNxHR and decoders), on the same commit as craft-media.
+craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", features = ["h264-decode", "h264-encode", "hevc-decode", "vp9-decode", "av1-decode", "vp8-decode", "mpeg2", "apv", "prores", "dnx", "threads"] }
+# Exact time, EDL / ALE and the interchange report; serde for the project file's time fields.
+craft-timeline = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", features = ["serde"] }
+
+# foundation (bare-version deps)
+thiserror = "2"
+log = "0.4"
+rayon = "1"
+proptest = "1"
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+# Line tables keep file and line in panics and backtraces at a fraction of full debug info's size;
+# dependencies need none.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+# Codec hot loops: debug-build tests (RFC/oracle vectors) are minutes slower below opt-level 3.
+[profile.dev.package.rv-dng]
+opt-level = 3
+
+[profile.dev.package.craft-audio]
+opt-level = 3
+
+[profile.dev.package.craft-video]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# ---------------------------------------------------------------- the demo binary
+[package]
+name = "rustvideo-demo"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "rustvideo"
+path = "src/main.rs"
+
+[dependencies]
+rv-time = { workspace = true }
+rv-frame = { workspace = true }
+rv-media = { workspace = true }
+rv-codecs = { workspace = true }
+rv-playback = { workspace = true }
+rv-render = { workspace = true }
+rv-audio = { workspace = true }
+rv-gpu = { workspace = true }
+rv-platform = { workspace = true }
+rv-export = { workspace = true }
+rv-sdk = { path = "crates/sdk" }
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "rv-audio"
+description = "Audio output for RustVideo: cpal device stream, played-frames clock, and source mixing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rv-time = { workspace = true }
+rv-frame = { workspace = true }
+rv-media = { workspace = true }
+rv-playback = { workspace = true }
+log = { workspace = true }
+cpal = "0.16"
